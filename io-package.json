@@ -151,7 +151,8 @@
     "dataSource": "poll",
     "blockly": true,
     "supportedMessages": {
-      "custom": true
+      "custom": true,
+      "help": true
     },
     "adminUI": {
       "config": "json"

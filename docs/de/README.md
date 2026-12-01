@@ -125,6 +125,10 @@ sendTo('awtrix-ng.0', 'audio', { rtttl: 'beep:d=4,o=5,b=120:c,e,g' }, (res) => {
 });
 ```
 
+### Hilfe für Skripte und KI-Agenten
+
+`sendTo('awtrix-ng.0', 'help', {})` antwortet mit `{ help, commands }`: eine Beschreibung aller Nachrichten und Zustände für KI-Agenten (z.B. pi-agent) und Skript-Autoren, sowie die Liste aller Befehle mit `write` (`true`, wenn der Befehl etwas am Gerät verändert). Das funktioniert auch, wenn das Gerät offline ist.
+
 ## Radio
 
 Geräte mit Internetradio (z.B. Ulanzi TC002) erhalten den Kanal `audio.radio`. Die Funktion wird automatisch erkannt (Capabilities des Gerätes) - auf Geräten ohne Radio (z.B. TC001) werden diese Objekte nicht angelegt.

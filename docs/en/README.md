@@ -125,6 +125,10 @@ sendTo('awtrix-ng.0', 'audio', { rtttl: 'beep:d=4,o=5,b=120:c,e,g' }, (res) => {
 });
 ```
 
+### Help for scripts and AI agents
+
+`sendTo('awtrix-ng.0', 'help', {})` answers `{ help, commands }`: a description of all messages and states for AI agents (e.g. pi-agent) and script authors, and the list of all commands with `write` (`true` if the command has an effect on the device). This also works while the device is offline.
+
 ## Radio
 
 Devices with internet radio (e.g. Ulanzi TC002) get the channel `audio.radio`. The feature is detected automatically (capabilities of the device) - on devices without radio (e.g. TC001), these objects are not created.

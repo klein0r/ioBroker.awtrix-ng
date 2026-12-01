@@ -30,7 +30,7 @@ Single TS test file: `npx mocha --config test/mocharc.custom.json src/path/to/fi
   - `onReady` creates the `AwtrixClient` and starts `refreshState()`, a 60 s poll of `GET device` that fills `meta.*`, `sensor.*`, `device.*`, `display.brightness`.
   - `setApiConnected(true)` (on transition offline → online) does the full resync: welcome notification, `refreshSettings()`, `createAppObjects()`, indicators 1–3, moodlight, optional screen-content download (RGB565 → SVG into `display.content`).
   - `onStateChange` (non-ack only) pushes writes to the device: `settings.*`, indicators, moodlight, etc.
-  - `onMessage` handles `sendTo` commands: `notification`, `audio`, `sendNotification` (ioBroker notification-manager integration), `getBackgroundEffects`. `admin/blockly.js` generates Blockly blocks that call these.
+  - `onMessage` handles `sendTo` commands: `help` (answers `HELP`/`COMMANDS` from `src/lib/help.ts`), `notification`, `audio`, `sendNotification` (ioBroker notification-manager integration), `getBackgroundEffects`, `getIcons`. `admin/blockly.js` generates Blockly blocks that call these.
 - **HTTP API** — all device requests go through the npm package [`awtrix-ng-api`](https://www.npmjs.com/package/awtrix-ng-api) (`AwtrixClient`, namespaces `device`, `settings`, `display`, `apps`, `notifications`, `indicators`, `audio`, ...; payload/response types like `ClassicAppPayload`, `AppInfo`). Errors are `AwtrixApiError` (non-2xx) / `AwtrixConnectionError` (no answer); the adapter tracks the connection itself in `apiConnected` (set by the `GET device` poll) and logs poll errors via `logRequestError()`.
 - **`src/lib/app-type/`** — one object per Awtrix app under the `apps.<nameClean>` channel:
   - `abstract.ts` `AbstractApp`: shared `enabled`/`slot`/`activate` states and handling. Each app instance registers its **own** `stateChange`/`objectChange` listeners on the adapter; subclasses override `stateChanged`/`objectChanged`/`refresh`/`init`.
@@ -46,5 +46,6 @@ Single TS test file: `npx mocha --config test/mocharc.custom.json src/path/to/fi
 
 - `AwtrixNg.supportedVersion` holds the recommended firmware version; when bumping it, also update README changelog and `docs/{en,de}/README.md`.
 - Changelog entries go under `### **WORK IN PROGRESS**` in `README.md` in the format `* (@klein0r) ...`; the release script moves them.
+- Every new or changed `sendTo` command in `onMessage` must also be added to `src/lib/help.ts` (`COMMANDS` with the correct `write` flag, and its description in `HELP`). The `help` message is read by AI agents and script authors, so it has to match `onMessage`. The same applies to new user-facing states.
 - User documentation lives in `docs/en/README.md` and `docs/de/README.md` — update both.
 - Translatable strings (object names in `io-package.json`, `admin/i18n/*.json`, Blockly words) are objects keyed by language (en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn).

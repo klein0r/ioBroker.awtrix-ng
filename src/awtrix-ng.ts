@@ -32,6 +32,7 @@ import { AppType as AppTypeHistory } from './lib/app-type/user/history';
 import { Melody } from './lib/audio/melody';
 import { Mp3 } from './lib/audio/mp3';
 import { Radio } from './lib/audio/radio';
+import { COMMANDS, HELP } from './lib/help';
 import { screenToSvg } from './lib/screen';
 
 type ResyncStep =
@@ -548,6 +549,14 @@ export class AwtrixNg extends utils.Adapter {
 
     private onMessage(obj: ioBroker.Message): void {
         this.log.debug(`[onMessage] received command "${obj.command}" with message: ${JSON.stringify(obj.message)}`);
+
+        if (obj.command === 'help') {
+            // A description of all commands for AI agents and script authors, also while the device is offline
+            if (obj.callback) {
+                this.sendTo(obj.from, obj.command, { help: HELP, commands: COMMANDS }, obj.callback);
+            }
+            return;
+        }
 
         if (obj && obj.message) {
             if (obj.command === 'getBackgroundEffects') {
