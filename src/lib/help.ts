@@ -9,7 +9,6 @@ export const COMMANDS: { command: string; write: boolean }[] = [
     { command: 'help', write: false },
     { command: 'notification', write: true },
     { command: 'audio', write: true },
-    { command: 'sendNotification', write: true },
     { command: 'getBackgroundEffects', write: false },
     { command: 'getIcons', write: false },
 ];
