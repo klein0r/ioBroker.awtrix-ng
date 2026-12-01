@@ -152,6 +152,7 @@
     "blockly": true,
     "supportedMessages": {
       "custom": true,
+      "notifications": true,
       "help": true
     },
     "adminUI": {
