@@ -33,6 +33,9 @@ Commands (sendTo awtrix-ng.0); answer {error: null, data} (data = the answer of 
   else a melody), or an object with exactly one source: {file}, {rtttl: "beep:d=4,o=5,b=120:c,e,g"}, {song},
   {speech}, {track} or {station} (internet radio: station name, index or stream URL), optionally loop (true),
   or a list of 1-4 alternatives (the device plays the first one it can). Which sources work depends on the device.
+- getBackgroundEffects {}: the names of the effects [{value, label}], made for the settings.
+- getIcons {}: the icons stored on the device [{value, label}].
+A message of the wrong type answers {error: "Incomplete message"}, one without message {error: "Invalid message"}.
 
 States (awtrix-ng.0.*), written with ack false:
 - notification.dismiss (true): removes a notification that is held.
