@@ -41,6 +41,7 @@ var import_history = require("./lib/app-type/user/history");
 var import_melody = require("./lib/audio/melody");
 var import_mp3 = require("./lib/audio/mp3");
 var import_radio = require("./lib/audio/radio");
+var import_help = require("./lib/help");
 var import_screen = require("./lib/screen");
 const DEFAULT_CAPABILITIES = {
   loaded: false,
@@ -120,7 +121,7 @@ class AwtrixNg extends utils.Adapter {
     });
     this._isMainInstance = true;
     this.currentVersion = void 0;
-    this.supportedVersion = "1.2.3";
+    this.supportedVersion = "1.3.0";
     this.displayedVersionWarning = false;
     this.apiClient = null;
     this.apiConnected = false;
@@ -386,6 +387,12 @@ class AwtrixNg extends utils.Adapter {
   }
   onMessage(obj) {
     this.log.debug(`[onMessage] received command "${obj.command}" with message: ${JSON.stringify(obj.message)}`);
+    if (obj.command === "help") {
+      if (obj.callback) {
+        this.sendTo(obj.from, obj.command, { help: import_help.HELP, commands: import_help.COMMANDS }, obj.callback);
+      }
+      return;
+    }
     if (obj && obj.message) {
       if (obj.command === "getBackgroundEffects") {
         this.sendTo(
