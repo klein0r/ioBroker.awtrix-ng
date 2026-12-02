@@ -44,6 +44,7 @@ Buy TC002 here: [Amazon.de](https://haus-auto.com/p/amz/UlanziTC002) or here: [u
 ### **WORK IN PROGRESS**
 
 * (@klein0r) Added the message "help": a description of all messages and states for AI agents (e.g. pi-agent) and script authors, and common.supportedMessages.help
+* (@klein0r) Updated recommended Awtrix NG firmware version to 1.3.0
 
 ### 0.6.0 (2026-11-26)
 

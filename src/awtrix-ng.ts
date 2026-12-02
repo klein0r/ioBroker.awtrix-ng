@@ -207,7 +207,7 @@ export class AwtrixNg extends utils.Adapter {
         this._isMainInstance = true;
 
         this.currentVersion = undefined;
-        this.supportedVersion = '1.2.3';
+        this.supportedVersion = '1.3.0';
         this.displayedVersionWarning = false;
 
         this.apiClient = null;
