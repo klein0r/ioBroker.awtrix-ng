@@ -41,6 +41,9 @@ Buy TC002 here: [Amazon.de](https://haus-auto.com/p/amz/UlanziTC002) or here: [u
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@Brainbug01) Fixed: after a reboot or reconnect of the device every custom, history and expert app was logged as "already exists" (#35)
+
 ### 0.7.0 (2026-12-02)
 
 * (@klein0r) Added the message "help": a description of all messages and states for AI agents (e.g. pi-agent) and script authors, and common.supportedMessages.help
