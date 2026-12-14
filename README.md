@@ -42,7 +42,8 @@ Buy TC002 here: [Amazon.de](https://haus-auto.com/p/amz/UlanziTC002) or here: [u
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-* (@Brainbug01) Fixed: after a reboot or reconnect of the device every custom, history and expert app was logged as "already exists" (#35)
+
+* (@Brainbug01) After a reboot or reconnect of the device (or a repeated resync), custom, history and expert apps are no longer logged as "already exists". A name used twice or by a script app of the device is still reported (#35)
 
 ### 0.7.0 (2026-12-02)
 

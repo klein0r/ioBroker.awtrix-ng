@@ -1218,6 +1218,7 @@ export class AwtrixNg extends utils.Adapter {
      * @param appClass - class of the app (custom, history or expert)
      * @param appType - type of the app for the log
      * @param configuredNames - names of the instance configuration already handled in this run
+     * @param deviceAppNames - names of the builtin and script apps the device reports in this run
      * @returns true if the app has to be created, false if it exists already (resync) or the name is used twice
      */
     private keepOrAddUserApp(
@@ -1225,6 +1226,7 @@ export class AwtrixNg extends utils.Adapter {
         appClass: abstract new (...args: never[]) => AppTypeAbstract.AbstractApp,
         appType: string,
         configuredNames: Set<string>,
+        deviceAppNames: string[],
     ): boolean {
         const existing = this.findAppWithName(name);
         const firstInThisRun = !configuredNames.has(name);
@@ -1234,8 +1236,9 @@ export class AwtrixNg extends utils.Adapter {
             return true;
         }
 
-        // created by a previous run of createAppObjects (resync) - keep it
-        if (firstInThisRun && existing instanceof appClass) {
+        // created by a previous run of createAppObjects (resync) - keep it, unless the device reports
+        // a builtin or script app with this name meanwhile (e.g. a script created on the device)
+        if (firstInThisRun && existing instanceof appClass && !deviceAppNames.includes(name)) {
             return false;
         }
 
@@ -1291,13 +1294,16 @@ export class AwtrixNg extends utils.Adapter {
         // names of the instance configuration handled in this run - a resync (device reboot, connection lost)
         // calls this method again and finds the user apps of the previous run in this.apps (#35)
         const configuredNames = new Set<string>();
+        const deviceAppNames = [...builtinApps, ...scriptApps];
 
         for (const customApp of this.config.customApps) {
             if (!this.isValidUserAppName(customApp.name)) {
                 this.log.warn(
                     `App name "${customApp.name}" is invalid or reserved (allowed: A-Z, a-z, 0-9, _ and -, max. 32 characters). Skipping custom app!`,
                 );
-            } else if (this.keepOrAddUserApp(customApp.name, AppTypeCustom.Custom, 'custom', configuredNames)) {
+            } else if (
+                this.keepOrAddUserApp(customApp.name, AppTypeCustom.Custom, 'custom', configuredNames, deviceAppNames)
+            ) {
                 this.apps.push(new AppTypeCustom.Custom(apiClient, this, customApp));
             }
         }
@@ -1307,7 +1313,15 @@ export class AwtrixNg extends utils.Adapter {
                 this.log.warn(
                     `App name "${historyApp.name}" is invalid or reserved (allowed: A-Z, a-z, 0-9, _ and -, max. 32 characters). Skipping history app!`,
                 );
-            } else if (this.keepOrAddUserApp(historyApp.name, AppTypeHistory.History, 'history', configuredNames)) {
+            } else if (
+                this.keepOrAddUserApp(
+                    historyApp.name,
+                    AppTypeHistory.History,
+                    'history',
+                    configuredNames,
+                    deviceAppNames,
+                )
+            ) {
                 this.apps.push(new AppTypeHistory.History(apiClient, this, historyApp));
             }
         }
@@ -1317,7 +1331,9 @@ export class AwtrixNg extends utils.Adapter {
                 this.log.warn(
                     `App name "${expertApp.name}" is invalid or reserved (allowed: A-Z, a-z, 0-9, _ and -, max. 32 characters). Skipping expert app!`,
                 );
-            } else if (this.keepOrAddUserApp(expertApp.name, AppTypeExpert.Expert, 'expert', configuredNames)) {
+            } else if (
+                this.keepOrAddUserApp(expertApp.name, AppTypeExpert.Expert, 'expert', configuredNames, deviceAppNames)
+            ) {
                 this.apps.push(new AppTypeExpert.Expert(apiClient, this, expertApp));
             }
         }
