@@ -1236,9 +1236,15 @@ export class AwtrixNg extends utils.Adapter {
             return true;
         }
 
-        // created by a previous run of createAppObjects (resync) - keep it, unless the device reports
-        // a builtin or script app with this name meanwhile (e.g. a script created on the device)
-        if (firstInThisRun && existing instanceof appClass && !deviceAppNames.includes(name)) {
+        // created by a previous run of createAppObjects (resync) - keep it. If the device reports a builtin or
+        // script app with this name meanwhile (e.g. a script created on the device), the app of this instance
+        // is still kept (the device app gets no own instance), so the warning says that instead of "Skipping"
+        if (firstInThisRun && existing instanceof appClass) {
+            if (deviceAppNames.includes(name)) {
+                this.log.warn(
+                    `App with name ${name} is also an app of the device (builtin or script). Keeping the ${appType} app of this instance!`,
+                );
+            }
             return false;
         }
 

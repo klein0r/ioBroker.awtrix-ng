@@ -43,7 +43,7 @@ Buy TC002 here: [Amazon.de](https://haus-auto.com/p/amz/UlanziTC002) or here: [u
 -->
 ### **WORK IN PROGRESS**
 
-* (@Brainbug01) After a reboot or reconnect of the device (or a repeated resync), custom, history and expert apps are no longer logged as "already exists". A name used twice or by a script app of the device is still reported (#35)
+* (@Brainbug01) After a reboot or reconnect of the device (or a repeated resync), custom, history and expert apps are no longer logged as "already exists". A name used twice is still reported. If the device reports a builtin or script app with the same name meanwhile, the warning now says that the app of the instance is kept (#35)
 
 ### 0.7.0 (2026-12-02)
 
