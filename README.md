@@ -41,6 +41,10 @@ Buy TC002 here: [Amazon.de](https://haus-auto.com/p/amz/UlanziTC002) or here: [u
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+* (@Brainbug01) After a reboot or reconnect of the device (or a repeated resync), custom, history and expert apps are no longer logged as "already exists". A name used twice is still reported. If the device reports a builtin or script app with the same name meanwhile, the warning now says that the app of the instance is kept (#35)
+
 ### 0.7.0 (2026-12-02)
 
 * (@klein0r) Added the message "help": a description of all messages and states for AI agents (e.g. pi-agent) and script authors, and common.supportedMessages.help
