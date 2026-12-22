@@ -25,7 +25,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@iobroker/adapter-core": "^3.4.3",
+    "@iobroker/adapter-core": "^3.5.0",
     "awtrix-ng-api": "^0.7.0"
   },
   "devDependencies": {
